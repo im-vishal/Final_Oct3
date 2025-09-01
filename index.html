@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to the Integrity Challenge</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #282828;
+            color: #fff;
+            background: linear-gradient(135deg, #1e1e1e 0%, #4d4d4d 100%);
+            animation: gradientShift 10s infinite alternate;
+            overflow-y: auto;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            width: 90%;
+            margin: 50px auto;
+            background-color: rgba(51, 51, 51, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ffcc00;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .rules {
+            text-align: left;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #d3d3d3;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .rules ul {
+            padding-left: 20px;
+        }
+
+        .rules li {
+            margin-bottom: 15px;
+        }
+
+        .start-button {
+            background-color: #ffcc00;
+            border: none;
+            padding: 15px 30px;
+            color: #282828;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .start-button:hover {
+            background-color: #d4a400;
+            transform: scale(1.05);
+        }
+
+        a {
+            color: #ffcc00;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Ensure scrolling works for small screens */
+        @media (max-height: 800px) {
+            body {
+                padding-bottom: 50px;
+            }
+
+            .container {
+                margin: 20px auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to the Integrity Challenge</h1>
+
+        <p class="message">
+            Embark on a journey that tests not only your mind but your values. Puzzles lie ahead that will challenge your integrity. Only the truthful will prevail.
+        </p>
+
+        <div class="rules">
+            <strong>Rules, Guidelines and Tips:</strong>
+            <ul>
+                <li>This is an online Treasure Hunt. You will start with the first level, then proceed by either entering the answer in the space provided or replacing the URL suffix in the browser.</li>
+                <li>This is an individual contest. A team event will be held in October at the office.</li>
+                <li>Use all available information at each level to find the answer – text, images, symbols, drawings, file names, content, or page source. Some info is a decoy, meant to distract.</li>
+                <li>Google may be useful for some levels, while for others, you’ll rely on your own intellect.</li>
+                <li>Keep a note of the answers for each level.</li>
+                <li>Upon reaching the final level, indicated by the content, send your answers in the following format to <a href="mailto:i_ombudschennai_tvh@internal.nsn.com">i_ombudschennai_tvh@internal.nsn.com</a>:
+                    <br>1. &lt;Answer 1&gt;<br>2. &lt;Answer 2&gt;<br>3. &lt;Answer 3&gt;...
+                </li>
+                <li>The first three all-correct entries will win prizes. In case no all-correct entries are submitted, entries with the most correct answers will be considered.</li>
+                <li>Occasional clues will be posted in the MS Teams channel: <a href="https://teams.microsoft.com/l/team/19%3Ara96T4m3G7jtRpoNI6jLW2VsI56cBwaZ4eaD2PuQ4Hw1%40thread.tacv2/conversations?groupId=229888e9-efbc-40e8-b997-65cf52f39158&tenantId=5d471751-9675-428d-917b-70f44f9630b0">Online Treasure Hunt 2024 | General</a>.</li>
+            </ul>
+        </div>
+
+        <a href="word.html" class="start-button">Begin Your Path</a>
+    </div>
+
+</body>
+</html>

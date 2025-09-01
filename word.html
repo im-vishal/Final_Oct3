@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Integrity Puzzle - Question 1</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #282828;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            padding: 40px 20px;
+            background-color: rgba(51, 51, 51, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.8s ease-in-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ffcc00;
+            margin-bottom: 25px;
+        }
+
+        .question {
+            font-size: 20px;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        input[type="text"] {
+            padding: 12px 15px;
+            font-size: 18px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 20px auto;
+            display: block;
+            background-color: #444;
+            color: #fff;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffcc00;
+            box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+        }
+
+        .submit-button {
+            padding: 12px 30px;
+            background-color: #ffcc00;
+            color: #282828;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+        }
+
+        .submit-button:hover {
+            background-color: #d4a400;
+            transform: scale(1.05);
+        }
+
+        .error-message {
+            margin-top: 20px;
+            color: red;
+            font-size: 16px;
+            visibility: hidden;
+        }
+
+        .error-message.show {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>The Integrity Puzzle - Question 1</h1>
+        <p class="question">
+            What word represents the core of integrity, something people always rely on when they are truthful?
+        </p>
+        <input type="text" id="userAnswer" placeholder="Enter your answer">
+
+        <button class="submit-button" onclick="checkAnswer()">Submit</button>
+
+        <p class="error-message" id="errorMessage">Incorrect answer. Try again!</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script>
+        const correctHash = '203e303a50269f3d533db9f46338da7d8e8d5457a0da2c74ef2c9ccf4784979a';
+ 
+        async function checkAnswer() {
+            const answer = document.getElementById('userAnswer').value.toLowerCase().trim();
+            const answerHash = CryptoJS.SHA256(answer).toString();
+ 
+            if (answerHash === correctHash) {
+                window.location.href = 'morse.html';
+            } else {
+                document.getElementById('errorMessage').textContent = 'Incorrect answer. Try again!';
+            }
+        }
+    </script>
+ 
+</body>
+</html>
