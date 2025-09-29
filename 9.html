@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Integrity Puzzle - Question 2</title>
+    <title>The Integrity Puzzle - Question 9</title>
     <style>
         body {
             margin: 0;
@@ -15,23 +16,31 @@
             justify-content: center;
             align-items: center;
             height: 100vh;
+            width: 100vw;
         }
 
         .container {
             text-align: center;
-            max-width: 600px;
+            /* max-width: 600px; */
             width: 90%;
             padding: 40px 20px;
             background-color: rgba(51, 51, 51, 0.95);
             border-radius: 10px;
             box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
-            animation: slideIn 0.8s ease-in-out;
+            /* animation: slideIn 0.8s ease-in-out; */
         }
 
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        } */
 
         h1 {
             font-size: 36px;
@@ -39,46 +48,61 @@
             margin-bottom: 25px;
         }
 
+        h2 {
+            font-size: 24px;
+            color: #ffcc00;
+        }
+
         .question {
             font-size: 20px;
             margin-bottom: 25px;
             line-height: 1.5;
+            text-align: left;
         }
 
         .morse-code {
-            font-family: monospace;
-            font-size: 28px;
-            margin-bottom: 30px;
-            letter-spacing: 0.2em;
+            text-align: left;
+            /* font-size: 12px;
+            margin-bottom: 30px; */
             background-color: #444;
-            padding: 15px;
+            display: flex;
+            /* padding: 15px; */
+            margin: 10px;
+            border-radius: 5px;
+            /* padding: 15px;
             border-radius: 5px;
             display: inline-block;
-            animation: blink 1.5s infinite;
+            text-align: left; */
         }
 
-        @keyframes blink {
-            0%, 50%, 100% { opacity: 1; }
-            25%, 75% { opacity: 0.5; }
+        /* @keyframes blink {
+
+            0%,
+            50%,
+            100% {
+                opacity: 1;
+            }
+
+            25%,
+            75% {
+                opacity: 0.5;
+            }
+        } */
+
+        input[type="radio"] {
+            font-size: 12px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 5px;
         }
 
-        input[type="text"] {
-            padding: 12px 15px;
-            font-size: 18px;
-            border: 2px solid #ccc;
-            border-radius: 5px;
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto 20px auto;
-            display: block;
-            background-color: #444;
-            color: #fff;
-            outline: none;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        label {
+            max-width: 96%;
+            display: inline-flex;
+            margin-bottom: 10px;
         }
 
-        input[type="text"]:focus {
-            border-color: #ffcc00;
+        input[type="radio"]:focus {
             box-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
         }
 
@@ -111,21 +135,38 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
-        <h1>The Integrity Puzzle - Question 2</h1>
+        <h1>The Integrity Puzzle - Question 9</h1>
+        <h2>(Reporting Concerns)</h2>
         <p class="question">
-            Use the dashes and dots to find your answer.
+            Which region within Nokia experienced an increase in number of cases reported in 2024 compared with 2023?
         </p>
 
         <div class="morse-code">
             <p>
-                . - .... .. -.-. ...
+
+                <input type="radio" id="option1" name="options" value="Flaming">
+                <label for="option1">North America</label><br>
+
+
+                <input type="radio" id="option2" name="options" value="Trolling">
+                <label for="option2">Europe</label><br>
+
+                <input type="radio" id="option3" name="options" value="Swearing">
+                <label for="option3">India</label><br>
+
+                <input type="radio" id="option4" name="options" value="All of the above">
+                <label for="option4">Asia Pacific Japan</label><br>
+
             </p>
+
+
         </div>
 
-        <input type="text" id="userAnswer" placeholder="Enter your answer">
+        <!-- <input type="text" id="userAnswer" placeholder="Enter your answer"> -->
 
         <button class="submit-button" onclick="checkAnswer()">Submit</button>
 
@@ -134,14 +175,14 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <script>
-        const correctHash = 'b40a48df0d98f024eac604e889722c977330f6619f9c4b5e88199b1732d90f76';
- 
+        const correctHash = 'india';
+
         async function checkAnswer() {
             const answer = document.getElementById('userAnswer').value.toLowerCase().trim();
-            const answerHash = CryptoJS.SHA256(answer).toString();
- 
-            if (answerHash === correctHash) {
-                window.location.href = 'lie.html';
+            // const answerHash = CryptoJS.SHA256(answer).toString();
+
+            if (answer === correctHash) {
+                window.location.href = '10.html';
             } else {
                 document.getElementById('errorMessage').textContent = 'Incorrect answer. Try again!';
             }
@@ -149,4 +190,5 @@
     </script>
 
 </body>
+
 </html>

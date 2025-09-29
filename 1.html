@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,8 +30,15 @@
         }
 
         @keyframes slideIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         h1 {
@@ -39,9 +47,15 @@
             margin-bottom: 25px;
         }
 
+        h2 {
+            font-size: 24px;
+            color: #ffcc00;
+        }
+        
         .question {
+            text-align: left;
             font-size: 20px;
-            margin-bottom: 35px;
+            margin-bottom: 0px;
             line-height: 1.5;
         }
 
@@ -77,6 +91,17 @@
             display: inline-block;
         }
 
+        .answers {
+            text-align: left;
+            padding: 12px 30px;
+            display: inline-block;
+            background-color: #444;
+            margin: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            /* margin-bottom: 20px; */
+        }
+
         .submit-button:hover {
             background-color: #d4a400;
             transform: scale(1.05);
@@ -94,14 +119,34 @@
         }
     </style>
 </head>
+
 <body>
 
     <div class="container">
         <h1>The Integrity Puzzle - Question 1</h1>
+        <h2>(Netiquette for internal online channels)</h2>
         <p class="question">
-            What word represents the core of integrity, something people always rely on when they are truthful?
+            What is directly provoking other employees into commenting on or reacting to content, often in the guise of
+            a joke or question?
         </p>
-        <input type="text" id="userAnswer" placeholder="Enter your answer">
+        <div class="answers">
+
+            <input type="radio" id="option1" name="options" value="Flaming">
+            <label for="option1">Flaming</label><br>
+
+
+            <input type="radio" id="option2" name="options" value="Trolling">
+            <label for="option2">Trolling</label><br>
+
+            <input type="radio" id="option3" name="options" value="Swearing">
+            <label for="option3">Swearing</label><br>
+
+            <input type="radio" id="option4" name="options" value="All of the above">
+            <label for="option4">All of the above</label><br>
+        </div>
+
+
+        <br>
 
         <button class="submit-button" onclick="checkAnswer()">Submit</button>
 
@@ -110,19 +155,20 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <script>
-        const correctHash = '203e303a50269f3d533db9f46338da7d8e8d5457a0da2c74ef2c9ccf4784979a';
- 
+        const correctHash = 'trolling';
+
         async function checkAnswer() {
             const answer = document.getElementById('userAnswer').value.toLowerCase().trim();
-            const answerHash = CryptoJS.SHA256(answer).toString();
- 
-            if (answerHash === correctHash) {
-                window.location.href = 'morse.html';
+            // const answerHash = CryptoJS.SHA256(answer).toString();
+
+            if (answer === correctHash) {
+                window.location.href = '2.html';
             } else {
                 document.getElementById('errorMessage').textContent = 'Incorrect answer. Try again!';
             }
         }
     </script>
- 
+
 </body>
+
 </html>
