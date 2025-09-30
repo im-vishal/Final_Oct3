@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Integrity Puzzle - Question 2</title>
+    <link rel="prefetch" href="3.html"> <!-- Preload next page -->
     <style>
         body {
             margin: 0;
@@ -127,12 +128,14 @@
             margin-top: 20px;
             color: red;
             font-size: 16px;
-            visibility: hidden;
+            /* visibility: hidden; */
+            display: none;
+
         }
 
-        .error-message.show {
+        /* .error-message.show {
             visibility: visible;
-        }
+        } */
     </style>
 </head>
 
@@ -166,7 +169,7 @@
                 <input type="radio" id="option4" name="options" value="All of the above">
                 <label for="option4">Indian Penal Code, 1860; Act; Rules and Guideline</label><br>
 
-                <input type="radio" id="option4" name="options" value="All of the above">
+                <input type="radio" id="option5" name="options" value="All of the above">
                 <label for="option4">Bhartiya Nyaya Sanhita, 2023 and Nokia India's Prevention, Prohibition & Redressal
                     of Sexual Harassment of Women at workplace Framework & Guideline</label><br>
 
@@ -177,7 +180,7 @@
 
         <!-- <input type="text" id="userAnswer" placeholder="Enter your answer"> -->
 
-        <button class="submit-button" onclick="checkAnswer()">Submit</button>
+        <button type="submit" id="userAnswer" class="submit-button" onclick="checkAnswer()">Submit</button>
 
         <p class="error-message" id="errorMessage">Incorrect answer. Try again!</p>
     </div>
@@ -187,13 +190,21 @@
         const correctHash = 'bhartiya nyaya sanhita, 2023 and conflict of interest policy';
 
         async function checkAnswer() {
-            const answer = document.getElementById('userAnswer').value.toLowerCase().trim();
-            // const answerHash = CryptoJS.SHA256(answer).toString();
+            // get the checked radio button
+            const selected = document.querySelector('input[name="options"]:checked');
+
+            if (!selected) {
+                alert("Please select an option!");
+                return;
+            }
+
+            const answer = selected.value.toLowerCase().trim();
+            console.log("User selected:", answer);
 
             if (answer === correctHash) {
                 window.location.href = '3.html';
             } else {
-                document.getElementById('errorMessage').textContent = 'Incorrect answer. Try again!';
+                document.getElementById('errorMessage').style.display = "block";
             }
         }
     </script>

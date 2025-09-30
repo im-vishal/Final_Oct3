@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Integrity Puzzle - Question 8</title>
+    <link rel="prefetch" href="9.html"> <!-- Preload next page -->
     <style>
         body {
             margin: 0;
@@ -127,12 +128,14 @@
             margin-top: 20px;
             color: red;
             font-size: 16px;
-            visibility: hidden;
+            /* visibility: hidden; */
+            display: none;
+
         }
 
-        .error-message.show {
+        /* .error-message.show {
             visibility: visible;
-        }
+        } */
     </style>
 </head>
 
@@ -142,7 +145,8 @@
         <h1>The Integrity Puzzle - Question 8</h1>
         <h2>(Payments)</h2>
         <p class="question">
-            What are  payments made to government officials to expedite or secure the performance of a routine governmental action or function?
+            What are payments made to government officials to expedite or secure the performance of a routine
+            governmental action or function?
         </p>
 
         <div class="morse-code">
@@ -181,13 +185,21 @@
         const correctHash = 'all of the above';
 
         async function checkAnswer() {
-            const answer = document.getElementById('userAnswer').value.toLowerCase().trim();
-            // const answerHash = CryptoJS.SHA256(answer).toString();
+            // get the checked radio button
+            const selected = document.querySelector('input[name="options"]:checked');
+
+            if (!selected) {
+                alert("Please select an option!");
+                return;
+            }
+
+            const answer = selected.value.toLowerCase().trim();
+            console.log("User selected:", answer);
 
             if (answer === correctHash) {
                 window.location.href = '9.html';
             } else {
-                document.getElementById('errorMessage').textContent = 'Incorrect answer. Try again!';
+                document.getElementById('errorMessage').style.display = "block";
             }
         }
     </script>
