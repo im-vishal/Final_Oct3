@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Integrity Puzzle - Question 8</title>
-    <link rel="prefetch" href="9.html"> <!-- Preload next page -->
+    <title>The Integrity Puzzle - Question 4</title>
+    <link rel="prefetch" href="5.html"> <!-- Preload next page -->
     <style>
         body {
             margin: 0;
@@ -142,31 +142,32 @@
 <body>
 
     <div class="container">
-        <h1>The Integrity Puzzle - Question 8</h1>
-        <h2>(Payments)</h2>
+        <h1>The Integrity Puzzle - Question 4</h1>
+        <h2>(Global Donations, Other Contributions and Sponsorships SOP)</h2>
         <p class="question">
-            What are payments made to government officials to expedite or secure the performance of a routine
-            governmental action or function?
+            CSR and Donations Committee members include ..
         </p>
 
         <div class="morse-code">
             <p>
 
                 <input type="radio" id="option1" name="options" value="Flaming">
-                <label for="option1">Grease payments</label><br>
+                <label for="option1">Chief Executive Officer, Chief Marketing Officer, Chief Compliance Officer and
+                    Chief Technology Officer</label><br>
 
 
-                <input type="radio" id="option2" name="options" value="Trolling">
-                <label for="option2">Expediting payments</label><br>
+                <input type="radio" id="option2" name="options"
+                    value="Chief Compliance Officer, Chief Financial Officer, Chief People Officer and Chief Technology Officer">
+                <label for="option2">Chief Compliance Officer, Chief Financial Officer, Chief People Officer and Chief
+                    Technology Officer</label><br>
 
                 <input type="radio" id="option3" name="options" value="Swearing">
-                <label for="option3">Facilitation payments</label><br>
+                <label for="option3">Board of Directors, Chief Executive Officer and Chief Compliance
+                    Officer</label><br>
 
                 <input type="radio" id="option4" name="options" value="All of the above">
-                <label for="option4">All of the above</label><br>
-
-                <input type="radio" id="option4" name="options" value="All of the above">
-                <label for="option4">None of the above</label><br>
+                <label for="option4">CB (Communications and Brand) lead and Business Group/ Business Regional
+                    Lead</label><br>
 
             </p>
 
@@ -182,7 +183,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
     <script>
-        const correctHash = 'all of the above';
+        const correctHash = 'chief compliance officer, chief financial officer, chief people officer and chief technology officer';
 
         async function checkAnswer() {
             // get the checked radio button
@@ -197,7 +198,7 @@
             console.log("User selected:", answer);
 
             if (answer === correctHash) {
-                window.location.href = '9.html';
+                window.location.href = '5.html';
             } else {
                 document.getElementById('errorMessage').style.display = "block";
             }
